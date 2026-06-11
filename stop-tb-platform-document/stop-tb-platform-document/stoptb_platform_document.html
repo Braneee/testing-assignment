@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform Stop TB Indonesia — Business & System Document</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #c31513;
+    --primary-dark: #8a0e0c;
+    --primary-light: #fde8e8;
+    --primary-border: #e87a79;
+  }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; color: #1a1a1a; background: #f5f5f0; line-height: 1.7; }
+
+  .cover {
+    background: var(--primary);
+    color: white;
+    padding: 80px 60px 60px;
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .cover .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 12px; }
+  .cover h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 10px; }
+  .cover .subtitle { font-size: 15px; opacity: 0.85; margin-bottom: 24px; }
+  .cover .meta { font-size: 12px; opacity: 0.6; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 16px; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 48px 40px; }
+
+  .toc { background: white; border-radius: 10px; padding: 28px 32px; margin-bottom: 40px; border: 1px solid #e0e0d8; }
+  .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 16px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; color: #333; }
+  .toc a { color: var(--primary); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .section { background: white; border-radius: 10px; padding: 36px 40px; margin-bottom: 28px; border: 1px solid #e0e0d8; }
+  .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--primary); font-weight: 600; margin-bottom: 8px; }
+  h2.section-title { font-size: 22px; font-weight: 700; color: #1a0404; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid var(--primary-light); }
+  h3 { font-size: 15px; font-weight: 600; color: var(--primary); margin: 24px 0 10px; }
+  p { margin-bottom: 12px; color: #2d2d2d; }
+
+  .phase { border-left: 4px solid var(--primary); padding: 14px 18px; margin: 16px 0; background: var(--primary-light); border-radius: 0 8px 8px 0; }
+  .phase-num { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); font-weight: 600; }
+  .phase-title { font-size: 15px; font-weight: 600; color: var(--primary-dark); margin: 2px 0 6px; }
+  .phase p { margin: 0; font-size: 13px; color: #3d3d3d; }
+
+  .diagram-wrap { margin: 24px 0; border-radius: 10px; overflow: hidden; border: 1px solid #e0e0d8; }
+  .diagram-wrap img, .diagram-wrap svg { width: 100%; display: block; }
+  .diagram-caption { font-size: 11px; color: #888; text-align: center; padding: 8px; background: #f9f9f7; border-top: 1px solid #ebebeb; }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+  thead tr { background: var(--primary); color: white; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fdf5f5; }
+  tbody tr:nth-child(odd) { background: white; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid #f0e4e4; vertical-align: top; }
+  td:first-child { font-weight: 600; color: var(--primary); white-space: nowrap; }
+  .table-note { font-size: 11px; color: #888; font-style: italic; margin: -8px 0 16px; padding: 6px 14px; background: #fdf5f5; border-radius: 0 0 6px 6px; border: 1px solid #f0e4e4; border-top: none; }
+
+  .score-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 16px 0; }
+  .score-table thead tr { background: var(--primary-dark); color: white; }
+  .score-table thead th { padding: 10px 14px; text-align: left; }
+  .score-table tbody tr:nth-child(even) { background: #fdf5f5; }
+  .score-table tbody tr:nth-child(odd) { background: white; }
+  .score-table tbody td { padding: 9px 14px; border-bottom: 1px solid #f0e4e4; }
+  .score-badge { display: inline-block; background: var(--primary); color: white; font-weight: 700; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+
+  .level { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 8px; margin: 6px 0; width: 100%; }
+  .level-low { background: #EAF3DE; border: 1px solid #97C459; }
+  .level-med { background: #FAEEDA; border: 1px solid #EF9F27; }
+  .level-high { background: #FAECE7; border: 1px solid #D85A30; }
+  .level-score { font-weight: 700; font-size: 15px; min-width: 60px; }
+  .level-low .level-score { color: #3B6D11; }
+  .level-med .level-score { color: #854F0B; }
+  .level-high .level-score { color: #993C1D; }
+  .level-name { font-weight: 600; font-size: 14px; }
+  .level-low .level-name { color: #27500A; }
+  .level-med .level-name { color: #633806; }
+  .level-high .level-name { color: #712B13; }
+  .level-action { font-size: 12px; color: #555; }
+
+  .platform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .platform-card { border-radius: 8px; padding: 18px 20px; }
+  .platform-kader { background: var(--primary-light); border: 1px solid var(--primary-border); }
+  .platform-admin { background: #FAEEDA; border: 1px solid #EF9F27; }
+  .platform-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 10px; }
+  .platform-kader h4 { color: var(--primary-dark); }
+  .platform-admin h4 { color: #633806; }
+  .platform-card ul { padding-left: 16px; font-size: 12px; color: #3d3d3d; }
+  .platform-card li { margin-bottom: 4px; }
+
+  .report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .report-card { border-radius: 8px; padding: 18px 20px; }
+  .report-a { background: var(--primary-light); border: 1px solid var(--primary-border); }
+  .report-b { background: #FAECE7; border: 1px solid #F0997B; }
+  .report-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .report-a h4 { color: var(--primary-dark); }
+  .report-b h4 { color: #712B13; }
+  .report-card ul { padding-left: 16px; font-size: 12px; color: #3d3d3d; }
+  .report-card li { margin-bottom: 4px; }
+
+  .ref-box { background: #EEEDFE; border: 1px solid #AFA9EC; border-radius: 8px; padding: 18px 20px; margin: 12px 0; }
+  .ref-box .ref-num { font-size: 11px; font-weight: 700; color: #534AB7; letter-spacing: 1px; margin-bottom: 4px; }
+  .ref-box .ref-title { font-weight: 600; color: #26215C; font-size: 13px; margin-bottom: 4px; }
+  .ref-box .ref-body { font-size: 12px; color: #3C3489; line-height: 1.5; }
+  .ref-box .ref-url { font-size: 11px; color: #7F77DD; margin-top: 6px; word-break: break-all; }
+
+  .notice { background: #fff8e1; border-left: 4px solid #EF9F27; padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 13px; color: #633806; }
+  .notice strong { display: block; margin-bottom: 4px; }
+  .notice-red { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 13px; color: var(--primary-dark); }
+  .notice-red strong { display: block; margin-bottom: 4px; }
+
+  .entity { border: 1px solid #e0d8d8; border-radius: 8px; overflow: hidden; margin: 12px 0; font-size: 12px; }
+  .entity-header { background: var(--primary); color: white; padding: 8px 14px; font-weight: 600; font-size: 13px; }
+  .entity-row { display: flex; padding: 6px 14px; border-bottom: 1px solid #f0e8e8; gap: 12px; }
+  .entity-row:last-child { border-bottom: none; }
+  .entity-row:nth-child(even) { background: #fdf5f5; }
+  .field-name { font-family: 'Courier New', monospace; color: var(--primary-dark); min-width: 180px; font-size: 11px; }
+  .field-type { color: #888; min-width: 100px; font-size: 11px; }
+  .field-note { color: #555; font-size: 11px; }
+  .pk { color: var(--primary); font-weight: 700; }
+  .fk { color: #185FA5; }
+
+  footer { text-align: center; padding: 32px; font-size: 11px; color: #888; }
+
+  @media print {
+    body { background: white; }
+    .container { padding: 20px; }
+    .section { border: 1px solid #ccc; break-inside: avoid; }
+    .phase { break-inside: avoid; }
+    .diagram-wrap { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="label">Platform Documentation</div>
+  <h1>Stop TB Indonesia<br>Platform Komunitas & Kader</h1>
+  <div class="subtitle">Business Flow · Use Case · Sistem Skrining · Referensi Medis</div>
+  <div class="meta">Versi 1.0 &nbsp;·&nbsp; Mei 2025 &nbsp;·&nbsp; Dokumen Internal</div>
+</div>
+
+<div class="container">
+
+<div class="toc">
+  <h2>Daftar Isi</h2>
+  <ol>
+    <li><a href="#overview">Gambaran Sistem</a></li>
+    <li><a href="#aktor">Aktor & Platform</a></li>
+    <li><a href="#business-flow">Business Flow</a></li>
+    <li><a href="#fase3">Detail Fase 3 — Event & Pemeriksaan</a></li>
+    <li><a href="#use-case">Definisi Use Case</a></li>
+    <li><a href="#scoring">Sistem Scoring Risiko TBC</a></li>
+    <li><a href="#data">Model Data Utama</a></li>
+    <li><a href="#referensi">Referensi</a></li>
+  </ol>
+</div>
+
+<!-- 1. GAMBARAN SISTEM -->
+<div class="section" id="overview">
+  <div class="section-label">Bagian 1</div>
+  <h2 class="section-title">Gambaran Sistem</h2>
+  <p>Platform Stop TB Indonesia adalah ekosistem digital terpadu untuk mendukung penanggulangan tuberkulosis (TBC) melalui pemberdayaan kader komunitas. Sistem dirancang berpusat pada kader sebagai ujung tombak di lapangan.</p>
+  <p>Platform terdiri dari dua komponen utama: <strong>mobile app untuk kader</strong> dan <strong>web panel untuk admin</strong>, keduanya terhubung ke satu backend API. Website publik berfungsi sebagai company profile dan direktori informasi.</p>
+
+  <h3>Prinsip Desain Sistem</h3>
+  <ul style="padding-left:20px; font-size:13px; color:#2d2d2d;">
+    <li style="margin-bottom:6px"><strong>Kader-centric:</strong> semua aktivitas lapangan diinisiasi dan dikelola oleh kader</li>
+    <li style="margin-bottom:6px"><strong>Masyarakat tidak perlu akun:</strong> warga datang langsung ke event, data dicatat oleh kader</li>
+    <li style="margin-bottom:6px"><strong>Klinik sebagai direktori pasif:</strong> data klinik dientry admin, bukan aktor aktif sistem</li>
+    <li style="margin-bottom:6px"><strong>Dua output per sesi:</strong> Report A (rekap sosialisasi) dan Report B (hasil pemeriksaan warga)</li>
+    <li style="margin-bottom:6px"><strong>Notifikasi via email:</strong> kader menerima email konfirmasi untuk status pendaftaran dan persetujuan event</li>
+    <li style="margin-bottom:6px"><strong>Scoring berbasis standar:</strong> mengacu WHO 2021 + Kemenkes RI 2023, bersifat configurable</li>
+  </ul>
+</div>
+
+<!-- 2. AKTOR & PLATFORM -->
+<div class="section" id="aktor">
+  <div class="section-label">Bagian 2</div>
+  <h2 class="section-title">Aktor & Platform</h2>
+  <p>Sistem memiliki dua aktor aktif dengan akses berbasis peran:</p>
+
+  <div class="platform-grid">
+    <div class="platform-card platform-kader">
+      <h4>Kader — Mobile App (Android/iOS)</h4>
+      <ul>
+        <li>Daftar & login akun kader</li>
+        <li>Buat dan kelola event sosialisasi</li>
+        <li>Input rekap sosialisasi (Report A)</li>
+        <li>Periksa warga: input gejala & scoring</li>
+        <li>Lihat hasil risiko per warga</li>
+        <li>Cari klinik dari direktori</li>
+        <li>Simpan laporan pemeriksaan (Report B)</li>
+        <li>Lihat riwayat aktivitas pribadi</li>
+      </ul>
+    </div>
+    <div class="platform-card platform-admin">
+      <h4>Admin — Web Panel</h4>
+      <ul>
+        <li>Approve / tolak pendaftaran kader</li>
+        <li>Kirim notifikasi email ke kader</li>
+        <li>Moderasi event sosialisasi</li>
+        <li>Kelola direktori klinik mitra</li>
+        <li>Dashboard statistik program</li>
+        <li>Filter & drill-down laporan</li>
+        <li>Ekspor data (Excel/PDF)</li>
+        <li>Kelola konten website publik</li>
+        <li>Konfigurasi bobot scoring risiko</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="notice-red">
+    <strong>Alur notifikasi email kader</strong>
+    Sistem mengirimkan email otomatis ke kader pada dua titik: (1) saat admin menyetujui atau menolak pendaftaran akun kader, beserta alasan penolakan jika ditolak; (2) saat admin menyetujui atau menolak proposal event yang dibuat kader. Email dikirim ke alamat yang didaftarkan kader saat mengisi form pendaftaran.
+  </div>
+
+  <div class="notice">
+    <strong>Klinik bukan aktor sistem</strong>
+    Klinik mitra hanya ada sebagai entri direktori yang dikelola admin. Klinik tidak memiliki akun, tidak login, dan tidak menerima notifikasi dari sistem. Kader menginformasikan nama dan lokasi klinik kepada warga secara lisan berdasarkan data direktori.
+  </div>
+</div>
+
+<!-- 3. BUSINESS FLOW -->
+<div class="section" id="business-flow">
+  <div class="section-label">Bagian 3</div>
+  <h2 class="section-title">Business Flow</h2>
+  <p>Alur bisnis terdiri dari 5 fase utama yang berjalan secara sekuensial. Diagram di bawah menggambarkan alur lengkap sistem dari onboarding kader hingga pelaporan ke admin.</p>
+
+  <div class="diagram-wrap">
+    <img src="flowchart_business_flow.svg" alt="Flowchart Business Flow Platform Stop TB Indonesia" />
+    <div class="diagram-caption">Gambar 1 — Business Flow Platform Stop TB Indonesia (klik untuk zoom)</div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">Fase 1</div>
+    <div class="phase-title">Onboarding Kader</div>
+    <p>Calon kader mengisi form pendaftaran via website (nama, NIK, kontak, domisili). Admin mereview dan memberikan keputusan approve atau tolak. <strong>Notifikasi hasil keputusan dikirimkan ke email kader secara otomatis.</strong> Jika disetujui, kader mendapat akses login ke mobile app dan statusnya aktif.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">Fase 2</div>
+    <div class="phase-title">Persiapan Event Sosialisasi</div>
+    <p>Kader membuat proposal event via mobile app (judul, tanggal, lokasi, deskripsi). Admin mereview dan menyetujui. <strong>Notifikasi status event (disetujui/ditolak) dikirim ke email kader.</strong> Event yang disetujui otomatis tampil di halaman website publik sebagai informasi jadwal.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">Fase 3</div>
+    <div class="phase-title">Pelaksanaan Event (Lapangan)</div>
+    <p>Pada hari event, kader menjalankan dua aktivitas secara paralel: (3a) sosialisasi edukasi TBC secara tatap muka, dan (3b) pemeriksaan gejala per warga menggunakan form digital di mobile app. Kedua aktivitas menghasilkan output yang berbeda. Detail fase ini dijabarkan di Bagian 4.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">Fase 4</div>
+    <div class="phase-title">Tindak Lanjut Hasil Pemeriksaan</div>
+    <p>Sistem menampilkan level risiko per warga secara otomatis. Kader menindaklanjuti sesuai level: risiko rendah → edukasi & catat; risiko sedang → pantau & jadwalkan skrining ulang 1 bulan; risiko tinggi → cari klinik terdekat dari direktori dan informasikan ke warga secara lisan.</p>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">Fase 5</div>
+    <div class="phase-title">Pelaporan ke Dashboard Admin</div>
+    <p>Seluruh data (Report A dan Report B) tersinkronisasi ke dashboard admin secara real-time. Admin dapat melihat statistik program, memfilter per wilayah/periode/kader, dan mengekspor laporan untuk kebutuhan pelaporan program.</p>
+  </div>
+</div>
+
+<!-- 4. DETAIL FASE 3 -->
+<div class="section" id="fase3">
+  <div class="section-label">Bagian 4</div>
+  <h2 class="section-title">Detail Fase 3 — Event & Pemeriksaan Warga</h2>
+
+  <h3>Dua Jalur Sesi Pemeriksaan</h3>
+  <p>Pemeriksaan warga tidak selalu harus terikat event resmi. Kader dapat membuka dua jenis sesi:</p>
+  <ul style="padding-left:20px; font-size:13px; margin-bottom:16px; color:#2d2d2d;">
+    <li style="margin-bottom:6px"><strong>Sesi terkait event:</strong> kader memilih event yang sudah diapprove, pemeriksaan tercatat sebagai bagian dari event tersebut</li>
+    <li style="margin-bottom:6px"><strong>Sesi mandiri:</strong> kader membuka sesi baru dengan input lokasi dan tanggal manual, tidak terikat event — tetap menghasilkan Report B</li>
+  </ul>
+
+  <h3>Output yang Dihasilkan</h3>
+  <div class="report-grid">
+    <div class="report-card report-a">
+      <h4>Report A — Rekap Sosialisasi</h4>
+      <ul>
+        <li>Nama & tanggal event</li>
+        <li>Lokasi pelaksanaan</li>
+        <li>Jumlah peserta hadir</li>
+        <li>Topik yang disampaikan</li>
+        <li>Catatan tambahan kader</li>
+        <li>Dokumentasi foto (opsional)</li>
+        <li>Status: selesai / dibatalkan</li>
+      </ul>
+    </div>
+    <div class="report-card report-b">
+      <h4>Report B — Hasil Pemeriksaan</h4>
+      <ul>
+        <li>Daftar warga diperiksa</li>
+        <li>NIK, nama, alamat per warga</li>
+        <li>Jawaban form gejala per warga</li>
+        <li>Skor total & level risiko</li>
+        <li>Klinik yang direkomendasikan (risiko tinggi)</li>
+        <li>Rekapitulasi: jumlah per level risiko</li>
+        <li>Tanggal & lokasi sesi</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Alur Pemeriksaan Per Warga</h3>
+  <ol style="padding-left:20px; font-size:13px; color:#2d2d2d; line-height:2;">
+    <li>Input identitas warga: <strong>NIK (16 digit), nama lengkap, alamat, tanggal lahir, jenis kelamin</strong></li>
+    <li>Isi form gejala WHO 4-symptom screen (Lapis 1)</li>
+    <li>Jika minimal 1 gejala positif → isi form faktor risiko pemberat (Lapis 2)</li>
+    <li>Sistem menghitung skor total secara otomatis</li>
+    <li>Tampil hasil: level risiko + rekomendasi tindakan</li>
+    <li>Kader catat tindak lanjut (klinik yang diinfokan jika risiko tinggi)</li>
+    <li>Lanjut ke warga berikutnya atau tutup sesi</li>
+  </ol>
+
+  <div class="notice">
+    <strong>Privasi data warga</strong>
+    NIK termasuk data pribadi sensitif di bawah UU Perlindungan Data Pribadi (UU No. 27 Tahun 2022). Kader wajib menjelaskan kepada warga bahwa data disimpan untuk keperluan program kesehatan sebelum input NIK. Disarankan ada pernyataan consent verbal yang didokumentasikan oleh kader.
+  </div>
+</div>
+
+<!-- 5. USE CASE -->
+<div class="section" id="use-case">
+  <div class="section-label">Bagian 5</div>
+  <h2 class="section-title">Definisi Use Case</h2>
+  <p style="font-size:12px; color:#888; font-style:italic;">Tabel use case berikut bersifat rekomendasi sebagai referensi perancangan sistem. Detail implementasi dapat disesuaikan dengan kebutuhan teknis dan kebijakan operasional tim Stop TB Indonesia.</p>
+
+  <h3>Aktor 1 — Kader (Mobile App)</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Use Case</th><th>Deskripsi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>UC-K01</td><td>Daftar akun kader</td><td>Isi form nama, NIK, email, kontak, domisili via website → tunggu review admin</td></tr>
+      <tr><td>UC-K02</td><td>Terima notifikasi email</td><td>Email otomatis diterima kader saat akun disetujui atau ditolak oleh admin, beserta alasan jika ditolak</td></tr>
+      <tr><td>UC-K03</td><td>Login & kelola profil</td><td>Autentikasi ke mobile app, update data diri, lihat status akun</td></tr>
+      <tr><td>UC-K04</td><td>Buat event sosialisasi</td><td>Input judul, tanggal, lokasi, deskripsi → kirim ke admin untuk disetujui</td></tr>
+      <tr><td>UC-K05</td><td>Terima notif event via email</td><td>Email otomatis diterima kader saat event disetujui atau ditolak oleh admin</td></tr>
+      <tr><td>UC-K06</td><td>Edit / batalkan event</td><td>Ubah detail event selama masih berstatus draft atau menunggu approve</td></tr>
+      <tr><td>UC-K07</td><td>Input rekap sosialisasi</td><td>Setelah event: isi jumlah peserta, catatan, foto → simpan sebagai Report A</td></tr>
+      <tr><td>UC-K08</td><td>Mulai sesi pemeriksaan</td><td>Pilih event terkait atau buat sesi mandiri dengan input lokasi & tanggal</td></tr>
+      <tr><td>UC-K09</td><td>Input identitas warga</td><td>NIK, nama, alamat, tanggal lahir, jenis kelamin per warga yang diperiksa</td></tr>
+      <tr><td>UC-K10</td><td>Isi form gejala TBC</td><td>Checklist gejala WHO 4-symptom screen + faktor risiko pemberat (Lapis 1 & 2)</td></tr>
+      <tr><td>UC-K11</td><td>Lihat hasil scoring</td><td>Sistem tampilkan level risiko otomatis beserta rekomendasi tindakan per warga</td></tr>
+      <tr><td>UC-K12</td><td>Cari & tampilkan klinik</td><td>Untuk risiko tinggi — pilih dari direktori klinik, tampilkan info ke warga secara lisan</td></tr>
+      <tr><td>UC-K13</td><td>Tutup sesi & simpan Report B</td><td>Rekap semua warga yang diperiksa dalam satu sesi tersimpan ke sistem</td></tr>
+      <tr><td>UC-K14</td><td>Lihat riwayat aktivitas</td><td>Daftar event dan sesi pemeriksaan yang pernah dilakukan beserta statusnya</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">* Tabel di atas bersifat rekomendasi referensi. Urutan dan cakupan use case dapat disesuaikan saat fase analisis kebutuhan bersama tim pengembang.</div>
+
+  <h3>Aktor 2 — Admin (Web Panel)</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Use Case</th><th>Deskripsi</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>UC-A01</td><td>Review & approve kader</td><td>Lihat data pendaftar, approve atau tolak dengan alasan — sistem otomatis kirim email notifikasi ke kader</td></tr>
+      <tr><td>UC-A02</td><td>Suspend / nonaktifkan kader</td><td>Menonaktifkan akun kader karena pelanggaran atau tidak aktif dalam periode tertentu</td></tr>
+      <tr><td>UC-A03</td><td>Lihat detail & aktivitas kader</td><td>Riwayat event, jumlah warga diperiksa, sebaran wilayah kerja, statistik per kader</td></tr>
+      <tr><td>UC-A04</td><td>Approve / tolak event</td><td>Review proposal event dari kader, tambahkan catatan penolakan — sistem otomatis kirim email ke kader</td></tr>
+      <tr><td>UC-A05</td><td>Tambah klinik ke direktori</td><td>Input nama, alamat, koordinat GPS, nomor telepon, layanan tersedia, jam operasional</td></tr>
+      <tr><td>UC-A06</td><td>Edit / nonaktifkan klinik</td><td>Update data klinik atau menghapus klinik yang sudah tidak aktif dari direktori</td></tr>
+      <tr><td>UC-A07</td><td>Lihat dashboard statistik</td><td>Total kader aktif, jumlah event, warga diperiksa, distribusi level risiko, tren waktu</td></tr>
+      <tr><td>UC-A08</td><td>Filter & drill-down laporan</td><td>Filter per wilayah, per periode, per kader, per level risiko, lihat Report A & B individual</td></tr>
+      <tr><td>UC-A09</td><td>Ekspor laporan</td><td>Download data program dalam format Excel atau PDF untuk pelaporan eksternal</td></tr>
+      <tr><td>UC-A10</td><td>Kelola konten website</td><td>Artikel edukasi TBC, banner, informasi program yang tampil di website publik</td></tr>
+      <tr><td>UC-A11</td><td>Konfigurasi bobot scoring</td><td>Ubah bobot skor per gejala dan faktor risiko melalui panel tanpa perlu coding</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">* Tabel di atas bersifat rekomendasi referensi. Urutan dan cakupan use case dapat disesuaikan saat fase analisis kebutuhan bersama tim pengembang.</div>
+</div>
+
+<!-- 6. SCORING RISIKO TBC -->
+<div class="section" id="scoring">
+  <div class="section-label">Bagian 6</div>
+  <h2 class="section-title">Sistem Scoring Risiko TBC</h2>
+
+  <p>Sistem menggunakan pendekatan <strong>dua lapis (two-tier screening)</strong> yang mengadaptasi standar WHO dan pedoman Kemenkes RI. Pendekatan ini dipilih karena sesuai untuk skrining komunitas berbasis gejala tanpa memerlukan alat medis tambahan.</p>
+
+  <div class="diagram-wrap">
+    <img src="flowchart_screening.svg" alt="Flowchart Sistem Skrining Risiko TBC" />
+    <div class="diagram-caption">Gambar 2 — Flowchart Sistem Scoring Risiko TBC (Referensi: WHO 2021 + Kemenkes RI 2023)</div>
+  </div>
+
+  <h3>Lapis 1 — WHO 4-Symptom Screen (Gerbang Masuk)</h3>
+  <p style="font-size:13px;">Berdasarkan <em>WHO Consolidated Guidelines on Tuberculosis, Module 2: Screening (2021)</em>. Empat gejala utama ditanyakan kepada warga:</p>
+
+  <table>
+    <thead><tr><th>Gejala</th><th>Kriteria Positif</th></tr></thead>
+    <tbody>
+      <tr><td>Batuk terus-menerus</td><td>Berlangsung 2 minggu atau lebih</td></tr>
+      <tr><td>Demam berkepanjangan</td><td>Berlangsung lebih dari 2 minggu</td></tr>
+      <tr><td>Keringat malam</td><td>Terjadi tanpa aktivitas fisik berat</td></tr>
+      <tr><td>Penurunan berat badan</td><td>Signifikan tanpa sebab yang jelas</td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">* Gejala ini merupakan standar WHO 4-symptom screen yang bersifat rekomendasi skrining awal. Tidak menggantikan pemeriksaan klinis oleh tenaga medis.</div>
+
+  <p style="font-size:13px;"><strong>Aturan:</strong> Jika minimal 1 gejala positif → lanjut ke Lapis 2. Jika tidak ada gejala → klasifikasi langsung sebagai <span style="color:#3B6D11;font-weight:600;">Risiko Rendah (Skor 0)</span>.</p>
+
+  <h3>Lapis 2 — Faktor Risiko Pemberat (Scoring Berbobot)</h3>
+  <p style="font-size:13px;">Berdasarkan adaptasi pedoman Kemenkes RI (Juknis ACF 2023) dan penelitian lokal TB-SSR Universitas Airlangga/UNS (2022). Skor dihitung secara otomatis oleh sistem:</p>
+
+  <table class="score-table">
+    <thead>
+      <tr><th>Faktor Risiko / Gejala</th><th>Dasar Referensi</th><th>Skor</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Batuk darah (hemoptisis)</td><td>WHO 2021</td><td><span class="score-badge">+3</span></td></tr>
+      <tr><td>Kontak serumah dengan pasien TBC aktif</td><td>Kemenkes 2023 (ACF prioritas)</td><td><span class="score-badge">+3</span></td></tr>
+      <tr><td>Batuk terus-menerus ≥ 2 minggu</td><td>WHO 2021 (4-symptom)</td><td><span class="score-badge">+3</span></td></tr>
+      <tr><td>Demam > 2 minggu</td><td>WHO 2021 (4-symptom)</td><td><span class="score-badge">+2</span></td></tr>
+      <tr><td>Keringat malam tanpa aktivitas</td><td>WHO 2021 (4-symptom)</td><td><span class="score-badge">+2</span></td></tr>
+      <tr><td>Penurunan berat badan signifikan</td><td>WHO 2021 (4-symptom)</td><td><span class="score-badge">+2</span></td></tr>
+      <tr><td>Penyakit penyerta: DM atau HIV</td><td>Kemenkes 2023 (kelompok rentan)</td><td><span class="score-badge">+2</span></td></tr>
+      <tr><td>Merokok aktif</td><td>TB-SSR Unair/UNS 2022</td><td><span class="score-badge">+1</span></td></tr>
+      <tr><td>Tinggal di lingkungan padat / kumuh</td><td>Kemenkes 2023 (faktor transmisi)</td><td><span class="score-badge">+1</span></td></tr>
+    </tbody>
+  </table>
+  <div class="table-note">* Bobot skor di atas bersifat rekomendasi yang diadaptasi dari referensi ilmiah dan pedoman resmi. Wajib divalidasi oleh dokter/epidemiolog TBC sebelum diimplementasikan. Bobot dapat diubah melalui admin panel tanpa perlu coding ulang.</div>
+
+  <h3>Klasifikasi Level Risiko</h3>
+
+  <div class="level level-low">
+    <div class="level-score">0 – 3</div>
+    <div>
+      <div class="level-name">Risiko Rendah</div>
+      <div class="level-action">Tindak lanjut: Edukasi pencegahan TBC, catat data warga, jadwalkan skrining ulang 6 bulan kemudian</div>
+    </div>
+  </div>
+  <div class="level level-med">
+    <div class="level-score">4 – 7</div>
+    <div>
+      <div class="level-name">Risiko Sedang</div>
+      <div class="level-action">Tindak lanjut: Catat dan pantau, sarankan ke Puskesmas terdekat, jadwalkan skrining ulang 1 bulan kemudian</div>
+    </div>
+  </div>
+  <div class="level level-high">
+    <div class="level-score">≥ 8</div>
+    <div>
+      <div class="level-name">Risiko Tinggi</div>
+      <div class="level-action">Tindak lanjut: Segera arahkan ke klinik/faskes untuk pemeriksaan dahak (BTA) atau rontgen dada. Kader tampilkan klinik terdekat dari direktori</div>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:20px;">
+    <strong>Penting — Validasi Medis Sebelum Go-Live</strong>
+    Sistem scoring ini adalah alat bantu skrining awal berbasis komunitas — bukan alat diagnosis klinis. Kader bukan tenaga medis. Bobot skor wajib divalidasi oleh dokter spesialis paru atau epidemiolog TBC sebelum sistem diluncurkan kepada kader.
+  </div>
+</div>
+
+<!-- 7. MODEL DATA -->
+<div class="section" id="data">
+  <div class="section-label">Bagian 7</div>
+  <h2 class="section-title">Model Data Utama</h2>
+  <p style="font-size:13px; margin-bottom:16px;">Entitas data inti yang mendasari seluruh sistem. Model ini bersifat rekomendasi referensi untuk fase perancangan database dan dapat disesuaikan dengan stack teknologi yang dipilih tim pengembang.</p>
+
+  <div class="entity">
+    <div class="entity-header">Kader</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name pk">nik</span><span class="field-type">VARCHAR(16)</span><span class="field-note">Unique, 16 digit</span></div>
+    <div class="entity-row"><span class="field-name">nama_lengkap</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">email</span><span class="field-type">VARCHAR</span><span class="field-note">Untuk notifikasi sistem</span></div>
+    <div class="entity-row"><span class="field-name">no_telepon</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">provinsi, kota, kecamatan</span><span class="field-type">VARCHAR</span><span class="field-note">Domisili kader</span></div>
+    <div class="entity-row"><span class="field-name">status</span><span class="field-type">ENUM</span><span class="field-note">pending | aktif | suspend | ditolak</span></div>
+    <div class="entity-row"><span class="field-name">tanggal_daftar</span><span class="field-type">TIMESTAMP</span><span class="field-note"></span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Event</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name fk">kader_id</span><span class="field-type">UUID</span><span class="field-note">FK → Kader</span></div>
+    <div class="entity-row"><span class="field-name">judul</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">tanggal_pelaksanaan</span><span class="field-type">DATE</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">lokasi_alamat</span><span class="field-type">TEXT</span><span class="field-note">Alamat teks lengkap</span></div>
+    <div class="entity-row"><span class="field-name">lokasi_lat, lokasi_lng</span><span class="field-type">DECIMAL</span><span class="field-note">Koordinat GPS</span></div>
+    <div class="entity-row"><span class="field-name">status</span><span class="field-type">ENUM</span><span class="field-note">draft | menunggu | disetujui | selesai | batal</span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Report A — Rekap Sosialisasi</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name fk">event_id</span><span class="field-type">UUID</span><span class="field-note">FK → Event</span></div>
+    <div class="entity-row"><span class="field-name fk">kader_id</span><span class="field-type">UUID</span><span class="field-note">FK → Kader</span></div>
+    <div class="entity-row"><span class="field-name">jumlah_peserta</span><span class="field-type">INTEGER</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">catatan</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">foto_url</span><span class="field-type">TEXT[]</span><span class="field-note">Array URL foto dokumentasi</span></div>
+    <div class="entity-row"><span class="field-name">dibuat_pada</span><span class="field-type">TIMESTAMP</span><span class="field-note"></span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Sesi Pemeriksaan</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name fk">kader_id</span><span class="field-type">UUID</span><span class="field-note">FK → Kader</span></div>
+    <div class="entity-row"><span class="field-name fk">event_id</span><span class="field-type">UUID</span><span class="field-note">FK → Event (nullable — sesi mandiri)</span></div>
+    <div class="entity-row"><span class="field-name">tanggal_sesi</span><span class="field-type">DATE</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">lokasi_alamat</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">total_diperiksa</span><span class="field-type">INTEGER</span><span class="field-note">Dihitung otomatis</span></div>
+    <div class="entity-row"><span class="field-name">status</span><span class="field-type">ENUM</span><span class="field-note">aktif | selesai</span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Warga</div>
+    <div class="entity-row"><span class="field-name pk">nik</span><span class="field-type">VARCHAR(16)</span><span class="field-note">Primary key — unik per orang</span></div>
+    <div class="entity-row"><span class="field-name">nama_lengkap</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">alamat</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">tanggal_lahir</span><span class="field-type">DATE</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">jenis_kelamin</span><span class="field-type">ENUM</span><span class="field-note">L | P</span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Hasil Skrining (Report B — per warga per sesi)</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name fk">sesi_id</span><span class="field-type">UUID</span><span class="field-note">FK → Sesi Pemeriksaan</span></div>
+    <div class="entity-row"><span class="field-name fk">warga_nik</span><span class="field-type">VARCHAR(16)</span><span class="field-note">FK → Warga</span></div>
+    <div class="entity-row"><span class="field-name">jawaban_gejala</span><span class="field-type">JSONB</span><span class="field-note">Checklist gejala & faktor risiko</span></div>
+    <div class="entity-row"><span class="field-name">skor_total</span><span class="field-type">INTEGER</span><span class="field-note">Dihitung otomatis</span></div>
+    <div class="entity-row"><span class="field-name">level_risiko</span><span class="field-type">ENUM</span><span class="field-note">rendah | sedang | tinggi</span></div>
+    <div class="entity-row"><span class="field-name fk">klinik_id</span><span class="field-type">UUID</span><span class="field-note">FK → Klinik (nullable)</span></div>
+    <div class="entity-row"><span class="field-name">catatan_kader</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">diperiksa_pada</span><span class="field-type">TIMESTAMP</span><span class="field-note"></span></div>
+  </div>
+
+  <div class="entity">
+    <div class="entity-header">Klinik (direktori — dikelola admin)</div>
+    <div class="entity-row"><span class="field-name pk">id</span><span class="field-type">UUID</span><span class="field-note">Primary key</span></div>
+    <div class="entity-row"><span class="field-name">nama</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">alamat</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">lat, lng</span><span class="field-type">DECIMAL</span><span class="field-note">Untuk pencarian berbasis lokasi</span></div>
+    <div class="entity-row"><span class="field-name">no_telepon</span><span class="field-type">VARCHAR</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">layanan</span><span class="field-type">TEXT[]</span><span class="field-note">Misal: pemeriksaan dahak, rontgen, DOTS</span></div>
+    <div class="entity-row"><span class="field-name">jam_operasional</span><span class="field-type">TEXT</span><span class="field-note"></span></div>
+    <div class="entity-row"><span class="field-name">aktif</span><span class="field-type">BOOLEAN</span><span class="field-note"></span></div>
+  </div>
+</div>
+
+<!-- 8. REFERENSI -->
+<div class="section" id="referensi">
+  <div class="section-label">Bagian 8</div>
+  <h2 class="section-title">Referensi</h2>
+  <p style="font-size:13px; margin-bottom:16px;">Referensi yang menjadi landasan sistem skrining dan scoring risiko TBC dalam platform ini:</p>
+
+  <div class="ref-box">
+    <div class="ref-num">REF-01 · Pedoman Utama</div>
+    <div class="ref-title">WHO Consolidated Guidelines on Tuberculosis — Module 2: Screening (2021)</div>
+    <div class="ref-body">Sumber standar 4-symptom screen untuk skrining TBC pada populasi umum non-HIV. Mencakup rekomendasi gejala utama (batuk, demam, keringat malam, penurunan berat badan) sebagai alat skrining berbasis gejala dengan sensitivitas 70%. Digunakan sebagai dasar Lapis 1 sistem skrining ini.</div>
+    <div class="ref-url">https://tbksp.who.int/en/node/1405 · ISBN: 9789240022676</div>
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-num">REF-02 · Pedoman Nasional</div>
+    <div class="ref-title">Petunjuk Teknis Kegiatan Penemuan Kasus TBC dengan Skrining — Kemenkes RI (2023)</div>
+    <div class="ref-body">Panduan Active Case Finding (ACF) Indonesia yang menetapkan prioritas skrining pada kontak serumah, kontak erat, warga binaan pemasyarakatan, penderita DM, ODHIV, dan kelompok rentan lainnya. Digunakan sebagai dasar pemilihan faktor risiko pemberat pada Lapis 2 dan penetapan kelompok prioritas sasaran kader.</div>
+    <div class="ref-url">https://tbindonesia.or.id/wp-content/uploads/2023/12/2023_fix_FINAL_Juknis-Skrining-TBC-25KK-new-Tahap-2.pdf</div>
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-num">REF-03 · Validasi Lokal Indonesia</div>
+    <div class="ref-title">Simple Tuberculosis Screening Tool Using Signs, Symptoms, and Risk Factors — Universitas Airlangga / Universitas Sebelas Maret (2022)</div>
+    <div class="ref-body">Penelitian yang mengembangkan TB Screening Tool berbasis tanda, gejala, dan faktor risiko (TB-SSR) dengan dual decision rule yang menunjukkan sensitivitas tinggi untuk populasi Indonesia, khususnya lansia. Digunakan sebagai dasar validasi lokal untuk faktor risiko pemberat seperti merokok aktif dan kondisi komorbid.</div>
+    <div class="ref-url">https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9134673/ · PMC ID: PMC9134673</div>
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-num">REF-04 · Konteks Epidemiologi</div>
+    <div class="ref-title">Global Tuberculosis Report 2023 — World Health Organization</div>
+    <div class="ref-body">Indonesia menempati peringkat ke-2 dunia untuk insiden TBC setelah India, dengan estimasi 1.060.000 kasus atau 385 per 100.000 penduduk dan mortalitas 140.700 kasus per tahun. Data ini menjadi landasan urgensi program skrining komunitas berbasis kader yang dikembangkan dalam platform ini.</div>
+    <div class="ref-url">https://www.who.int/publications/i/item/9789240083851</div>
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-num">REF-05 · Regulasi Privasi Data</div>
+    <div class="ref-title">Undang-Undang No. 27 Tahun 2022 tentang Perlindungan Data Pribadi (UU PDP)</div>
+    <div class="ref-body">NIK dan data kesehatan warga yang dikumpulkan melalui sistem termasuk kategori data pribadi sensitif yang dilindungi UU PDP. Platform wajib menerapkan prinsip perlindungan data: purpose limitation, data minimization, dan mendapatkan persetujuan (consent) dari subjek data sebelum pengumpulan.</div>
+    <div class="ref-url">https://peraturan.go.id/id/uu-nomor-27-tahun-2022</div>
+  </div>
+
+  <div class="notice" style="margin-top:24px;">
+    <strong>Rekomendasi sebelum go-live</strong>
+    Bobot scoring pada REF-01 s.d. REF-03 merupakan adaptasi yang perlu divalidasi oleh tim medis/epidemiolog Stop TB Indonesia. Disarankan melibatkan minimal satu dokter spesialis paru atau epidemiolog TBC dalam proses review sebelum sistem diluncurkan ke kader.
+  </div>
+</div>
+
+</div>
+
+<footer>
+  Stop TB Indonesia · Platform Komunitas & Kader · Dokumen Internal v1.0 · Mei 2025<br>
+  Dokumen ini bersifat konfidensial dan hanya untuk keperluan pengembangan platform.
+</footer>
+
+</body>
+</html>

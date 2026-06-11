@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Form Skrining Warga — Stop TB Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#c31513; --red-dark:#8a0e0c; --red-light:#fde8e8; --red-mid:#e87a79;
+  --green:#1a7a4a; --green-light:#e6f7ee;
+  --amber:#b45309; --amber-light:#fef3c7;
+  --g50:#f9f9f7; --g100:#f0efec; --g200:#e2e1dc; --g400:#9b9a94; --g600:#5c5b56; --g900:#1a1a18;
+  --r:12px; --rs:8px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:#f0efec;color:var(--g900);min-height:100vh;font-size:15px;max-width:480px;margin:0 auto;}
+
+/* APP SHELL */
+.appbar{background:var(--red);color:white;padding:0 16px;height:56px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(195,21,19,.3);}
+.appbar-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;font-size:18px;border:none;color:white;transition:background .15s;}
+.appbar-back:hover{background:rgba(255,255,255,.25);}
+.appbar-title{font-size:16px;font-weight:600;flex:1;}
+.appbar-step{font-size:12px;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:20px;font-family:'DM Mono',monospace;}
+.progress-wrap{background:var(--red-dark);height:4px;}
+.progress-bar{height:4px;background:white;transition:width .4s ease;}
+
+/* STEPS */
+.steps-row{background:white;padding:14px 16px;display:flex;gap:0;border-bottom:1px solid var(--g200);overflow-x:auto;}
+.step-item{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.step-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-family:'DM Mono',monospace;}
+.step-dot.done{background:var(--green);color:white;}
+.step-dot.active{background:var(--red);color:white;}
+.step-dot.pending{background:var(--g200);color:var(--g400);}
+.step-label{font-size:11px;color:var(--g600);white-space:nowrap;}
+.step-label.active{color:var(--red);font-weight:600;}
+.step-label.done{color:var(--green);}
+.step-connector{width:20px;height:2px;background:var(--g200);margin:0 4px;}
+.step-connector.done{background:var(--green);}
+
+/* PAGES */
+.page{display:none;padding:16px;flex-direction:column;gap:14px;padding-bottom:88px;}
+.page.active{display:flex;}
+
+/* CARDS */
+.card{background:white;border-radius:var(--r);overflow:hidden;border:1px solid var(--g200);}
+.card-header{padding:14px 16px 12px;border-bottom:1px solid var(--g100);display:flex;align-items:center;gap:10px;}
+.card-icon{width:32px;height:32px;border-radius:8px;background:var(--red-light);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.card-title{font-size:14px;font-weight:600;color:var(--g900);}
+.card-subtitle{font-size:11px;color:var(--g400);margin-top:1px;}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:14px;}
+
+/* FIELDS */
+.field{display:flex;flex-direction:column;gap:5px;}
+.field-label{font-size:12px;font-weight:600;color:var(--g600);text-transform:uppercase;letter-spacing:.5px;}
+.field-label .req{color:var(--red);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+input[type=text],input[type=date],select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--g200);border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--g900);background:white;outline:none;transition:border-color .15s;appearance:none;-webkit-appearance:none;}
+input:focus,select:focus,textarea:focus{border-color:var(--red);}
+input.readonly-field{background:var(--g50);color:var(--g600);}
+textarea{resize:none;}
+.select-wrap{position:relative;}
+.select-wrap::after{content:'▾';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--g400);pointer-events:none;font-size:12px;}
+input.nik-input{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:.5px;}
+.char-count{font-size:11px;color:var(--g400);text-align:right;font-family:'DM Mono',monospace;}
+.field-hint{font-size:11px;color:var(--g400);}
+
+/* CHECKLIST */
+.gejala-info{background:var(--red-light);border-radius:var(--rs);padding:10px 13px;font-size:12px;color:var(--red-dark);line-height:1.5;border-left:3px solid var(--red);}
+.gejala-info strong{display:block;margin-bottom:2px;font-size:12px;}
+.check-item{border:1.5px solid var(--g200);border-radius:var(--rs);padding:13px 14px;display:flex;align-items:flex-start;gap:13px;cursor:pointer;transition:all .15s;user-select:none;}
+.check-item:hover{border-color:var(--red-mid);background:#fffafa;}
+.check-item.checked{border-color:var(--red);background:var(--red-light);}
+.check-box{width:20px;height:20px;border:2px solid var(--g200);border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;margin-top:1px;}
+.check-item.checked .check-box{background:var(--red);border-color:var(--red);}
+.check-tick{color:white;font-size:11px;font-weight:700;opacity:0;transition:opacity .1s;}
+.check-item.checked .check-tick{opacity:1;}
+.check-content{flex:1;}
+.check-title{font-size:14px;font-weight:500;color:var(--g900);line-height:1.3;}
+.check-desc{font-size:12px;color:var(--g400);margin-top:3px;}
+.check-badge{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;flex-shrink:0;align-self:flex-start;margin-top:2px;}
+.badge-3{background:#fee2e2;color:#991b1b;}
+.badge-2{background:#fef3c7;color:#92400e;}
+.badge-1{background:#f0fdf4;color:#166534;}
+
+/* LAPIS 2 TOGGLE */
+.lapis2-wrap{display:flex;flex-direction:column;gap:14px;}
+.lapis2-hidden{display:none;}
+.lapis2-note{background:var(--g50);border:1px dashed var(--g200);border-radius:var(--rs);padding:12px 14px;font-size:12px;color:var(--g400);text-align:center;}
+
+/* SCORE */
+.score-bar-wrap{background:var(--g50);border-radius:var(--rs);padding:14px;border:1px solid var(--g200);}
+.score-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.score-label{font-size:12px;color:var(--g600);}
+.score-number{font-family:'DM Mono',monospace;font-size:22px;font-weight:500;}
+.score-track{height:8px;background:var(--g200);border-radius:4px;overflow:hidden;margin-bottom:6px;}
+.score-fill{height:100%;background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444);border-radius:4px;transition:width .4s ease;}
+.score-ticks{display:flex;justify-content:space-between;font-size:10px;font-family:'DM Mono',monospace;color:var(--g400);}
+
+/* RESULT */
+.result-card{border-radius:var(--r);padding:16px;border:2px solid;display:flex;gap:14px;align-items:flex-start;transition:all .3s;}
+.result-rendah{background:var(--green-light);border-color:var(--green);}
+.result-sedang{background:var(--amber-light);border-color:#d97706;}
+.result-tinggi{background:var(--red-light);border-color:var(--red);}
+.result-icon{font-size:28px;flex-shrink:0;}
+.result-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.result-rendah .result-label{color:var(--green);}
+.result-sedang .result-label{color:var(--amber);}
+.result-tinggi .result-label{color:var(--red);}
+.result-title{font-size:16px;font-weight:600;margin-bottom:4px;}
+.result-rendah .result-title{color:#14532d;}
+.result-sedang .result-title{color:#78350f;}
+.result-tinggi .result-title{color:var(--red-dark);}
+.result-action{font-size:12px;line-height:1.5;}
+.result-rendah .result-action{color:#166534;}
+.result-sedang .result-action{color:#92400e;}
+.result-tinggi .result-action{color:#7f1d1d;}
+
+/* KLINIK */
+.klinik-card{border:1.5px solid var(--g200);border-radius:var(--rs);padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;transition:border-color .15s;}
+.klinik-card.selected{border-color:var(--red);background:var(--red-light);}
+.klinik-card:hover:not(.selected){border-color:var(--red-mid);}
+.klinik-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--g200);flex-shrink:0;transition:all .15s;}
+.klinik-card.selected .klinik-dot{background:var(--red);border-color:var(--red);}
+.klinik-info{flex:1;}
+.klinik-name{font-size:13px;font-weight:600;color:var(--g900);}
+.klinik-addr{font-size:11px;color:var(--g400);margin-top:2px;}
+.klinik-tags{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;}
+.klinik-tag{font-size:10px;background:var(--g100);color:var(--g600);padding:2px 7px;border-radius:4px;}
+.klinik-dist{font-family:'DM Mono',monospace;font-size:11px;color:var(--g400);flex-shrink:0;}
+
+/* HASIL PAGE */
+.result-big{border-radius:var(--r);padding:24px 20px;text-align:center;margin-bottom:4px;}
+.result-big-rendah{background:var(--green-light);border:2px solid var(--green);}
+.result-big-sedang{background:var(--amber-light);border:2px solid #d97706;}
+.result-big-tinggi{background:var(--red-light);border:2px solid var(--red);}
+.result-big-icon{font-size:48px;margin-bottom:8px;}
+.result-big-level{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.result-big-rendah .result-big-level{color:var(--green);}
+.result-big-sedang .result-big-level{color:var(--amber);}
+.result-big-tinggi .result-big-level{color:var(--red);}
+.result-big-score{font-family:'DM Mono',monospace;font-size:36px;font-weight:500;margin-bottom:4px;}
+.result-big-rendah .result-big-score{color:#14532d;}
+.result-big-sedang .result-big-score{color:#78350f;}
+.result-big-tinggi .result-big-score{color:var(--red-dark);}
+.result-big-label{font-size:13px;color:var(--g600);}
+
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--g100);font-size:13px;}
+.summary-row:last-child{border-bottom:none;}
+.summary-key{color:var(--g600);}
+.summary-val{font-weight:500;color:var(--g900);text-align:right;max-width:60%;}
+
+.tindak-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--g100);}
+.tindak-item:last-child{border-bottom:none;}
+.tindak-num{width:28px;height:28px;border-radius:50%;background:var(--red-light);color:var(--red);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.tindak-text{flex:1;font-size:13px;color:var(--g900);line-height:1.5;}
+.tindak-text small{display:block;color:var(--g400);font-size:11px;margin-top:2px;}
+
+/* EXPLAINER */
+.explainer{background:white;border-radius:var(--r);border:1px solid var(--g200);overflow:hidden;}
+.explainer-header{background:var(--g900);color:white;padding:10px 16px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.explainer-dot{width:8px;height:8px;border-radius:50%;}
+.explainer-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px;}
+.explain-row{display:flex;gap:10px;align-items:flex-start;}
+.explain-num{width:20px;height:20px;border-radius:50%;background:var(--red-light);color:var(--red);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.explain-text{font-size:12px;color:var(--g600);line-height:1.5;}
+.explain-text strong{color:var(--g900);}
+
+/* NAV */
+.nav-bar{background:white;border-top:1px solid var(--g200);padding:12px 16px;display:flex;gap:10px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:99;}
+.btn{flex:1;padding:13px;border-radius:var(--rs);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all .15s;}
+.btn-secondary{background:var(--g100);color:var(--g600);}
+.btn-secondary:hover{background:var(--g200);}
+.btn-primary{background:var(--red);color:white;}
+.btn-primary:hover{background:var(--red-dark);}
+.btn-green{background:var(--green);color:white;}
+.btn-green:hover{background:#145c38;}
+
+/* MISC */
+.sep{height:1px;background:var(--g100);margin:0 -16px;}
+.section-label-outer{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--g400);padding:0 4px;margin-bottom:-6px;}
+.info-pill{display:inline-flex;align-items:center;gap:5px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:20px;padding:4px 10px;font-size:11px;color:#3730a3;}
+.faktor-divider{display:flex;align-items:center;gap:10px;font-size:11px;color:var(--g400);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.faktor-divider::before,.faktor-divider::after{content:'';flex:1;height:1px;background:var(--g200);}
+.tag-list{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid;}
+.tag-rendah{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.tag-sedang{background:var(--amber-light);border-color:#d97706;color:var(--amber);}
+.tag-tinggi{background:var(--red-light);border-color:var(--red);color:var(--red);}
+.disclaimer{font-size:11px;color:var(--g400);text-align:center;font-style:italic;line-height:1.5;padding:0 8px;}
+.notice-amber{background:#fff8e1;border-left:3px solid #d97706;border-radius:0 var(--rs) var(--rs) 0;padding:10px 13px;font-size:12px;color:#78350f;line-height:1.5;}
+.notice-amber strong{display:block;margin-bottom:2px;}
+</style>
+</head>
+<body>
+
+<!-- APP BAR -->
+<div class="appbar">
+  <button class="appbar-back" onclick="goBack()" id="btn-back">←</button>
+  <div class="appbar-title" id="appbar-title">Data Identitas Warga</div>
+  <div class="appbar-step" id="appbar-step">1 / 3</div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-bar" id="progress-bar" style="width:33%"></div>
+</div>
+
+<!-- STEPS -->
+<div class="steps-row" id="steps-row">
+  <div class="step-item">
+    <div class="step-dot active" id="dot-1">1</div>
+    <div class="step-label active" id="lbl-1">Identitas</div>
+  </div>
+  <div class="step-connector" id="conn-1"></div>
+  <div class="step-item">
+    <div class="step-dot pending" id="dot-2">2</div>
+    <div class="step-label" id="lbl-2">Skrining</div>
+  </div>
+  <div class="step-connector" id="conn-2"></div>
+  <div class="step-item">
+    <div class="step-dot pending" id="dot-3">3</div>
+    <div class="step-label" id="lbl-3">Hasil</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     HALAMAN 1: IDENTITAS
+══════════════════════════════════════ -->
+<div class="page active" id="page-1">
+
+  <div class="explainer">
+    <div class="explainer-header">
+      <div class="explainer-dot" style="background:#ff5f57"></div>
+      <div class="explainer-dot" style="background:#febc2e"></div>
+      <div class="explainer-dot" style="background:#28c840"></div>
+      <span style="margin-left:4px">Langkah 1 — Input Identitas Warga</span>
+    </div>
+    <div class="explainer-body">
+      <div class="explain-row">
+        <div class="explain-num">!</div>
+        <div class="explain-text"><strong>NIK wajib diisi</strong> sebagai kunci data. Jika warga sudah pernah diperiksa, data sebelumnya akan muncul otomatis.</div>
+      </div>
+      <div class="explain-row">
+        <div class="explain-num">i</div>
+        <div class="explain-text">Kader wajib menjelaskan kepada warga bahwa data ini disimpan untuk keperluan program kesehatan (consent verbal).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label-outer">Identitas</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <div>
+        <div class="card-title">Data Diri Warga</div>
+        <div class="card-subtitle">Semua kolom wajib diisi kecuali yang ditandai opsional</div>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="field">
+        <div class="field-label">NIK <span class="req">*</span></div>
+        <input type="text" class="nik-input" id="inp-nik" maxlength="16" placeholder="16 digit nomor KTP" oninput="nikCount(this)">
+        <div class="char-count" id="nik-count">0 / 16 digit</div>
+        <div class="field-hint">Gunakan NIK yang tertera di KTP warga</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Nama Lengkap <span class="req">*</span></div>
+        <input type="text" id="inp-nama" placeholder="Sesuai KTP">
+      </div>
+
+      <div class="field">
+        <div class="field-label">Alamat <span class="req">*</span></div>
+        <input type="text" id="inp-alamat" placeholder="Jalan, RT/RW, Kelurahan">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Tanggal Lahir <span class="req">*</span></div>
+          <input type="date" id="inp-tgl">
+        </div>
+        <div class="field">
+          <div class="field-label">Jenis Kelamin <span class="req">*</span></div>
+          <div class="select-wrap">
+            <select id="inp-jk">
+              <option value="">— Pilih —</option>
+              <option value="L">Laki-laki</option>
+              <option value="P">Perempuan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">No. Telepon <span style="color:var(--g400);font-weight:400">(opsional)</span></div>
+        <input type="text" placeholder="08xx-xxxx-xxxx">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-label-outer">Sesi Pemeriksaan</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📋</div>
+      <div>
+        <div class="card-title">Info Sesi</div>
+        <div class="card-subtitle">Terisi otomatis dari sesi yang sedang berjalan</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Tanggal Periksa</div>
+          <input type="text" class="readonly-field" value="20 Mei 2025" readonly>
+        </div>
+        <div class="field">
+          <div class="field-label">Kader</div>
+          <input type="text" class="readonly-field" value="Ahmad Fauzi" readonly>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">Event / Sesi</div>
+        <input type="text" class="readonly-field" value="Sosialisasi RT 04 — Pedurungan" readonly>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     HALAMAN 2: SKRINING
+══════════════════════════════════════ -->
+<div class="page" id="page-2">
+
+  <div class="explainer">
+    <div class="explainer-header">
+      <div class="explainer-dot" style="background:#ff5f57"></div>
+      <div class="explainer-dot" style="background:#febc2e"></div>
+      <div class="explainer-dot" style="background:#28c840"></div>
+      <span style="margin-left:4px">Langkah 2 — Form Skrining Gejala</span>
+    </div>
+    <div class="explainer-body">
+      <div class="explain-row">
+        <div class="explain-num">1</div>
+        <div class="explain-text"><strong>Lapis 1</strong> — tanyakan 4 gejala utama WHO. Jika tidak ada satupun, warga langsung Risiko Rendah.</div>
+      </div>
+      <div class="explain-row">
+        <div class="explain-num">2</div>
+        <div class="explain-text"><strong>Lapis 2</strong> — muncul otomatis jika ada gejala Lapis 1. Centang semua faktor risiko yang berlaku.</div>
+      </div>
+      <div class="explain-row">
+        <div class="explain-num">3</div>
+        <div class="explain-text">Skor dihitung <strong>otomatis</strong> dan hasil prakiraan muncul di bawah secara real-time.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Warga summary readonly -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <div>
+        <div class="card-title" id="s2-nama">—</div>
+        <div class="card-subtitle" id="s2-info">NIK: — &nbsp;|&nbsp; —</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAPIS 1 -->
+  <div class="section-label-outer">Lapis 1 — Gejala Utama WHO</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#eeedfe">🩺</div>
+      <div>
+        <div class="card-title">WHO 4-Symptom Screen</div>
+        <div class="card-subtitle">Referensi: WHO Consolidated TB Guidelines 2021</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="gejala-info">
+        <strong>Cara pengisian</strong>
+        Tanyakan satu per satu. Centang jika warga mengalami gejala tersebut saat ini.
+      </div>
+
+      <label class="check-item" onclick="toggleCheck(this,'g1',3)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <div class="check-content">
+          <div class="check-title">Batuk terus-menerus</div>
+          <div class="check-desc">Berlangsung 2 minggu atau lebih, tidak kunjung sembuh</div>
+        </div>
+        <div class="check-badge badge-3">+3</div>
+      </label>
+
+      <label class="check-item" onclick="toggleCheck(this,'g2',2)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <div class="check-content">
+          <div class="check-title">Demam berkepanjangan</div>
+          <div class="check-desc">Lebih dari 2 minggu, tidak jelas penyebabnya</div>
+        </div>
+        <div class="check-badge badge-2">+2</div>
+      </label>
+
+      <label class="check-item" onclick="toggleCheck(this,'g3',2)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <div class="check-content">
+          <div class="check-title">Keringat malam berlebihan</div>
+          <div class="check-desc">Terjadi tanpa aktivitas fisik berat sebelumnya</div>
+        </div>
+        <div class="check-badge badge-2">+2</div>
+      </label>
+
+      <label class="check-item" onclick="toggleCheck(this,'g4',2)">
+        <div class="check-box"><span class="check-tick">✓</span></div>
+        <div class="check-content">
+          <div class="check-title">Penurunan berat badan</div>
+          <div class="check-desc">Signifikan dalam beberapa bulan, tanpa program diet</div>
+        </div>
+        <div class="check-badge badge-2">+2</div>
+      </label>
+    </div>
+  </div>
+
+  <!-- LAPIS 2 -->
+  <div class="section-label-outer">Lapis 2 — Faktor Risiko Pemberat</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fef3c7">⚠️</div>
+      <div>
+        <div class="card-title">Faktor Risiko Tambahan</div>
+        <div class="card-subtitle">Kemenkes RI 2023 + TB-SSR Unair/UNS 2022</div>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div id="lapis2-locked" class="lapis2-note">
+        Bagian ini aktif setelah ada gejala Lapis 1 yang tercentang
+      </div>
+
+      <div id="lapis2-content" class="lapis2-hidden lapis2-wrap">
+        <div class="info-pill">ℹ Centang semua faktor yang berlaku untuk warga ini</div>
+
+        <label class="check-item" onclick="toggleCheck(this,'f1',3)">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-title">Batuk darah (hemoptisis)</div>
+            <div class="check-desc">Pernah batuk disertai darah, meski sedikit</div>
+          </div>
+          <div class="check-badge badge-3">+3</div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheck(this,'f2',3)">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-title">Kontak serumah dengan pasien TBC</div>
+            <div class="check-desc">Tinggal serumah atau kontak erat dengan penderita TBC aktif</div>
+          </div>
+          <div class="check-badge badge-3">+3</div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheck(this,'f3',2)">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-title">Penyakit penyerta: DM atau HIV</div>
+            <div class="check-desc">Riwayat atau sedang dalam pengobatan DM / HIV</div>
+          </div>
+          <div class="check-badge badge-2">+2</div>
+        </label>
+
+        <div class="faktor-divider">Faktor Lingkungan</div>
+
+        <label class="check-item" onclick="toggleCheck(this,'f4',1)">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-title">Merokok aktif</div>
+            <div class="check-desc">Masih merokok hingga saat ini</div>
+          </div>
+          <div class="check-badge badge-1">+1</div>
+        </label>
+
+        <label class="check-item" onclick="toggleCheck(this,'f5',1)">
+          <div class="check-box"><span class="check-tick">✓</span></div>
+          <div class="check-content">
+            <div class="check-title">Tinggal di lingkungan padat / kumuh</div>
+            <div class="check-desc">Rumah berdesakan, ventilasi buruk, sanitasi terbatas</div>
+          </div>
+          <div class="check-badge badge-1">+1</div>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKOR REALTIME -->
+  <div class="section-label-outer">Prakiraan Skor</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fef3c7">📊</div>
+      <div>
+        <div class="card-title">Kalkulasi Otomatis</div>
+        <div class="card-subtitle">Diperbarui saat centang berubah</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="score-bar-wrap">
+        <div class="score-label-row">
+          <div class="score-label">Total skor saat ini</div>
+          <div class="score-number" id="score-num">0</div>
+        </div>
+        <div class="score-track">
+          <div class="score-fill" id="score-fill" style="width:0%"></div>
+        </div>
+        <div class="score-ticks"><span>0</span><span>3</span><span>7</span><span>14</span></div>
+      </div>
+
+      <div class="result-card result-rendah" id="preview-card">
+        <div class="result-icon" id="preview-icon">✅</div>
+        <div>
+          <div class="result-label" id="preview-label">Prakiraan Sementara</div>
+          <div class="result-title" id="preview-title">Risiko Rendah</div>
+          <div class="result-action" id="preview-action">Tidak ada gejala terdeteksi. Edukasi pencegahan dan skrining ulang 6 bulan kemudian.</div>
+        </div>
+      </div>
+
+      <div class="disclaimer">Hasil final ditampilkan di Langkah 3 setelah disimpan</div>
+    </div>
+  </div>
+
+  <!-- CATATAN -->
+  <div class="section-label-outer">Catatan Kader</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">📝</div>
+      <div>
+        <div class="card-title">Catatan Tambahan</div>
+        <div class="card-subtitle">Opsional — informasi lain yang perlu dicatat</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <textarea id="inp-catatan" style="background:var(--g50);border:1.5px dashed var(--g200);border-radius:var(--rs);padding:12px 14px;font-size:13px;color:var(--g600);width:100%;font-family:'DM Sans',sans-serif;outline:none;min-height:72px;resize:none;transition:border-color .15s;" placeholder="Contoh: warga mengaku sudah batuk 3 minggu, belum periksa ke dokter..."></textarea>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     HALAMAN 3: HASIL
+══════════════════════════════════════ -->
+<div class="page" id="page-3">
+
+  <!-- Big result -->
+  <div class="result-big result-big-rendah" id="hasil-big">
+    <div class="result-big-icon" id="hasil-icon">✅</div>
+    <div class="result-big-level" id="hasil-level">Hasil Skrining</div>
+    <div class="result-big-score" id="hasil-score">0 poin</div>
+    <div class="result-big-label" id="hasil-label">Risiko Rendah</div>
+  </div>
+
+  <!-- Ringkasan warga -->
+  <div class="section-label-outer">Ringkasan Data Warga</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">👤</div>
+      <div>
+        <div class="card-title" id="h-nama">—</div>
+        <div class="card-subtitle">Data terperiksa pada sesi ini</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="summary-row"><span class="summary-key">NIK</span><span class="summary-val" id="h-nik" style="font-family:'DM Mono',monospace">—</span></div>
+      <div class="summary-row"><span class="summary-key">Alamat</span><span class="summary-val" id="h-alamat">—</span></div>
+      <div class="summary-row"><span class="summary-key">Tgl Lahir / Kelamin</span><span class="summary-val" id="h-tgl">—</span></div>
+      <div class="summary-row"><span class="summary-key">Tanggal Periksa</span><span class="summary-val">20 Mei 2025</span></div>
+      <div class="summary-row"><span class="summary-key">Kader</span><span class="summary-val">Ahmad Fauzi</span></div>
+    </div>
+  </div>
+
+  <!-- Gejala tercentang -->
+  <div class="section-label-outer">Gejala & Faktor Teridentifikasi</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon">🩺</div>
+      <div>
+        <div class="card-title">Checklist Hasil</div>
+        <div class="card-subtitle">Faktor yang tercentang saat skrining</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="h-gejala-list">
+        <div style="font-size:13px;color:var(--g400);font-style:italic;">Tidak ada gejala teridentifikasi</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tindak lanjut -->
+  <div class="section-label-outer">Tindak Lanjut yang Direkomendasikan</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--red-light)">📋</div>
+      <div>
+        <div class="card-title">Langkah Selanjutnya</div>
+        <div class="card-subtitle">Panduan tindakan untuk kader</div>
+      </div>
+    </div>
+    <div class="card-body" id="h-tindak">
+    </div>
+  </div>
+
+  <!-- Klinik (conditional) -->
+  <div id="klinik-section" style="display:none;flex-direction:column;gap:14px;">
+    <div class="section-label-outer">Pilih Klinik untuk Dirujuk</div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--red-light)">🏥</div>
+        <div>
+          <div class="card-title">Klinik Terdekat</div>
+          <div class="card-subtitle">Dari direktori admin · informasikan ke warga secara lisan</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="notice-amber">
+          <strong>Catatan kader</strong>
+          Pilih klinik yang paling sesuai. Kader menyampaikan informasi ini kepada warga secara langsung — bukan sistem yang menghubungi klinik.
+        </div>
+        <div class="klinik-card selected" onclick="selectKlinik(this)">
+          <div class="klinik-dot"></div>
+          <div class="klinik-info">
+            <div class="klinik-name">Puskesmas Semarang Tengah</div>
+            <div class="klinik-addr">Jl. Dr. Sutomo No. 30, Semarang</div>
+            <div class="klinik-tags">
+              <span class="klinik-tag">Pemeriksaan dahak</span>
+              <span class="klinik-tag">DOTS</span>
+              <span class="klinik-tag">Senin–Sabtu</span>
+            </div>
+          </div>
+          <div class="klinik-dist">0.8 km</div>
+        </div>
+        <div class="klinik-card" onclick="selectKlinik(this)">
+          <div class="klinik-dot"></div>
+          <div class="klinik-info">
+            <div class="klinik-name">RS Kariadi — Poli Paru</div>
+            <div class="klinik-addr">Jl. Dr. Sutomo No. 16, Semarang</div>
+            <div class="klinik-tags">
+              <span class="klinik-tag">Rontgen</span>
+              <span class="klinik-tag">Spesialis paru</span>
+              <span class="klinik-tag">Senin–Jumat</span>
+            </div>
+          </div>
+          <div class="klinik-dist">1.2 km</div>
+        </div>
+        <div class="klinik-card" onclick="selectKlinik(this)">
+          <div class="klinik-dot"></div>
+          <div class="klinik-info">
+            <div class="klinik-name">Klinik Pratama Sehat Bersama</div>
+            <div class="klinik-addr">Jl. Pemuda No. 43, Semarang</div>
+            <div class="klinik-tags">
+              <span class="klinik-tag">Pemeriksaan dahak</span>
+              <span class="klinik-tag">Setiap hari</span>
+            </div>
+          </div>
+          <div class="klinik-dist">2.1 km</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer" style="margin-bottom:8px;">
+    Hasil ini adalah rekomendasi skrining awal, bukan diagnosis klinis.<br>
+    Referensi: WHO 2021 · Kemenkes RI 2023 · TB-SSR Unair/UNS 2022
+  </div>
+
+</div>
+
+<!-- NAV BAR -->
+<div class="nav-bar" id="nav-bar">
+  <button class="btn btn-secondary" id="nav-back" onclick="goBack()" style="flex:0.65;display:none">← Kembali</button>
+  <button class="btn btn-primary" id="nav-next" onclick="goNext()">Lanjut ke Skrining →</button>
+</div>
+
+<script>
+// ── STATE ──
+let currentPage = 1;
+const scores = {};
+const gejalaMap = {
+  g1:{label:'Batuk terus-menerus ≥ 2 minggu', skor:3, lapis:1},
+  g2:{label:'Demam berkepanjangan > 2 minggu', skor:2, lapis:1},
+  g3:{label:'Keringat malam berlebihan', skor:2, lapis:1},
+  g4:{label:'Penurunan berat badan signifikan', skor:2, lapis:1},
+  f1:{label:'Batuk darah (hemoptisis)', skor:3, lapis:2},
+  f2:{label:'Kontak serumah dengan pasien TBC', skor:3, lapis:2},
+  f3:{label:'Penyakit penyerta: DM atau HIV', skor:2, lapis:2},
+  f4:{label:'Merokok aktif', skor:1, lapis:2},
+  f5:{label:'Tinggal di lingkungan padat / kumuh', skor:1, lapis:2},
+};
+
+// ── CHECK TOGGLE ──
+function toggleCheck(el, key, val) {
+  el.classList.toggle('checked');
+  if (el.classList.contains('checked')) scores[key] = val;
+  else delete scores[key];
+  updateLapis2();
+  updateScore();
+}
+
+function lapis1Count() {
+  return ['g1','g2','g3','g4'].filter(k => scores[k]).length;
+}
+
+function updateLapis2() {
+  const hasL1 = lapis1Count() > 0;
+  document.getElementById('lapis2-locked').style.display = hasL1 ? 'none' : 'flex';
+  document.getElementById('lapis2-content').style.display = hasL1 ? 'flex' : 'none';
+  if (!hasL1) {
+    ['f1','f2','f3','f4','f5'].forEach(k => {
+      delete scores[k];
+    });
+    document.querySelectorAll('#lapis2-content .check-item').forEach(el => el.classList.remove('checked'));
+  }
+}
+
+function totalScore() {
+  return Object.values(scores).reduce((a,b) => a+b, 0);
+}
+
+function getLevel(s) {
+  if (s <= 3) return 'rendah';
+  if (s <= 7) return 'sedang';
+  return 'tinggi';
+}
+
+function updateScore() {
+  const s = totalScore();
+  const pct = Math.min((s / 14) * 100, 100);
+  document.getElementById('score-num').textContent = s;
+  document.getElementById('score-fill').style.width = pct + '%';
+  const level = getLevel(s);
+  const pc = document.getElementById('preview-card');
+  pc.className = 'result-card result-' + level;
+  const cfg = levelConfig(level);
+  document.getElementById('preview-icon').textContent = cfg.icon;
+  document.getElementById('preview-title').textContent = cfg.title;
+  document.getElementById('preview-action').textContent = cfg.action;
+}
+
+function levelConfig(level) {
+  const map = {
+    rendah: {icon:'✅', title:'Risiko Rendah', label:'RISIKO RENDAH', action:'Edukasi pencegahan TBC dan catat data warga. Jadwalkan skrining ulang 6 bulan kemudian.', tindak:[
+      {t:'Edukasi pencegahan TBC', s:'Sampaikan informasi cara mencegah penularan TBC kepada warga'},
+      {t:'Catat data dan simpan laporan', s:'Data warga tersimpan di Report B sesi ini'},
+      {t:'Jadwalkan skrining ulang', s:'Ingatkan warga untuk skrining ulang 6 bulan kemudian'},
+    ]},
+    sedang: {icon:'⚠️', title:'Risiko Sedang', label:'RISIKO SEDANG', action:'Pantau dan sarankan ke Puskesmas terdekat. Jadwalkan skrining ulang 1 bulan kemudian.', tindak:[
+      {t:'Sarankan ke Puskesmas', s:'Warga disarankan memeriksakan diri ke Puskesmas terdekat'},
+      {t:'Pantau perkembangan gejala', s:'Tanyakan kondisi warga pada kunjungan berikutnya'},
+      {t:'Jadwalkan skrining ulang', s:'Skrining ulang dilakukan 1 bulan kemudian'},
+      {t:'Catat dan simpan laporan', s:'Data warga tersimpan di Report B sesi ini'},
+    ]},
+    tinggi: {icon:'🚨', title:'Risiko Tinggi', label:'RISIKO TINGGI', action:'Segera arahkan ke klinik/faskes untuk pemeriksaan dahak (BTA) atau rontgen dada.', tindak:[
+      {t:'Arahkan ke klinik / faskes segera', s:'Pilih klinik terdekat dari direktori dan informasikan ke warga'},
+      {t:'Pemeriksaan lanjutan diperlukan', s:'Warga perlu pemeriksaan dahak (BTA) atau rontgen dada di faskes'},
+      {t:'Catat klinik yang diinformasikan', s:'Pilih klinik di bawah untuk tercatat di laporan'},
+      {t:'Catat dan simpan laporan', s:'Data warga dan hasil skrining tersimpan di Report B'},
+    ]},
+  };
+  return map[level];
+}
+
+// ── NIK COUNTER ──
+function nikCount(el) {
+  el.value = el.value.replace(/\D/g,'');
+  document.getElementById('nik-count').textContent = el.value.length + ' / 16 digit';
+}
+
+// ── NAVIGATION ──
+function goNext() {
+  if (currentPage === 1) {
+    const nik = document.getElementById('inp-nik').value.trim();
+    const nama = document.getElementById('inp-nama').value.trim();
+    const alamat = document.getElementById('inp-alamat').value.trim();
+    const tgl = document.getElementById('inp-tgl').value;
+    const jk = document.getElementById('inp-jk').value;
+    if (!nik || nik.length < 16 || !nama || !alamat || !tgl || !jk) {
+      alert('Lengkapi semua data identitas warga terlebih dahulu.');
+      return;
+    }
+    // populate page 2 summary
+    document.getElementById('s2-nama').textContent = nama;
+    document.getElementById('s2-info').textContent = 'NIK: ' + nik + '  |  ' + (jk==='L'?'Laki-laki':'Perempuan');
+    showPage(2);
+  } else if (currentPage === 2) {
+    buildHasil();
+    showPage(3);
+  }
+}
+
+function goBack() {
+  if (currentPage > 1) showPage(currentPage - 1);
+}
+
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + n).classList.add('active');
+  currentPage = n;
+  updateUI();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateUI() {
+  const n = currentPage;
+  const titles = ['Data Identitas Warga', 'Form Skrining Gejala', 'Hasil Pemeriksaan'];
+  document.getElementById('appbar-title').textContent = titles[n-1];
+  document.getElementById('appbar-step').textContent = n + ' / 3';
+  document.getElementById('progress-bar').style.width = (n/3*100) + '%';
+
+  // steps
+  for (let i=1;i<=3;i++) {
+    const dot = document.getElementById('dot-'+i);
+    const lbl = document.getElementById('lbl-'+i);
+    dot.className = 'step-dot ' + (i<n?'done':i===n?'active':'pending');
+    dot.textContent = i<n?'✓':i;
+    lbl.className = 'step-label ' + (i<n?'done':i===n?'active':'');
+  }
+  document.getElementById('conn-1').className = 'step-connector' + (n>1?' done':'');
+  document.getElementById('conn-2').className = 'step-connector' + (n>2?' done':'');
+
+  // nav buttons
+  const back = document.getElementById('nav-back');
+  const next = document.getElementById('nav-next');
+  back.style.display = n>1 ? 'block' : 'none';
+  if (n===1) { next.textContent='Lanjut ke Skrining →'; next.className='btn btn-primary'; next.style.display='block'; }
+  else if (n===2) { next.textContent='Simpan & Lihat Hasil →'; next.className='btn btn-primary'; next.style.display='block'; }
+  else { next.textContent='Periksa Warga Berikutnya'; next.className='btn btn-green'; next.style.display='block'; next.onclick=resetForm; }
+}
+
+function buildHasil() {
+  const nama = document.getElementById('inp-nama').value.trim();
+  const nik = document.getElementById('inp-nik').value.trim();
+  const alamat = document.getElementById('inp-alamat').value.trim();
+  const tgl = document.getElementById('inp-tgl').value;
+  const jk = document.getElementById('inp-jk').value;
+  const s = totalScore();
+  const level = getLevel(s);
+  const cfg = levelConfig(level);
+
+  // big result
+  const big = document.getElementById('hasil-big');
+  big.className = 'result-big result-big-' + level;
+  document.getElementById('hasil-icon').textContent = cfg.icon;
+  document.getElementById('hasil-level').textContent = cfg.label;
+  document.getElementById('hasil-score').textContent = s + ' poin';
+  document.getElementById('hasil-label').textContent = cfg.title;
+
+  // summary
+  document.getElementById('h-nama').textContent = nama;
+  document.getElementById('h-nik').textContent = nik;
+  document.getElementById('h-alamat').textContent = alamat;
+  const tglFmt = tgl ? new Date(tgl).toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}) : '—';
+  document.getElementById('h-tgl').textContent = tglFmt + ' / ' + (jk==='L'?'Laki-laki':'Perempuan');
+
+  // gejala list
+  const keys = Object.keys(scores);
+  const gl = document.getElementById('h-gejala-list');
+  if (keys.length === 0) {
+    gl.innerHTML = '<div style="font-size:13px;color:var(--g400);font-style:italic">Tidak ada gejala atau faktor risiko teridentifikasi</div>';
+  } else {
+    gl.innerHTML = keys.map(k => {
+      const g = gejalaMap[k];
+      const badge = g.skor>=3?'badge-3':g.skor>=2?'badge-2':'badge-1';
+      return `<div class="summary-row" style="gap:8px;">
+        <span class="summary-key" style="font-size:12px">${g.label}</span>
+        <span class="check-badge ${badge}" style="flex-shrink:0">+${g.skor}</span>
+      </div>`;
+    }).join('');
+  }
+
+  // tindak lanjut
+  const tl = document.getElementById('h-tindak');
+  tl.innerHTML = cfg.tindak.map((t,i) => `
+    <div class="tindak-item">
+      <div class="tindak-num">${i+1}</div>
+      <div class="tindak-text">${t.t}<small>${t.s}</small></div>
+    </div>`).join('');
+
+  // klinik section
+  const ks = document.getElementById('klinik-section');
+  ks.style.display = level === 'tinggi' ? 'flex' : 'none';
+}
+
+function resetForm() {
+  // reset all inputs
+  document.getElementById('inp-nik').value='';
+  document.getElementById('nik-count').textContent='0 / 16 digit';
+  document.getElementById('inp-nama').value='';
+  document.getElementById('inp-alamat').value='';
+  document.getElementById('inp-tgl').value='';
+  document.getElementById('inp-jk').value='';
+  document.getElementById('inp-catatan').value='';
+  // reset checkboxes
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  // reset scores
+  for (const k in scores) delete scores[k];
+  updateLapis2();
+  updateScore();
+  document.getElementById('nav-next').onclick = goNext;
+  showPage(1);
+}
+
+function selectKlinik(el) {
+  document.querySelectorAll('.klinik-card').forEach(k => k.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// init
+updateUI();
+updateLapis2();
+</script>
+</body>
+</html>

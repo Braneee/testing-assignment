@@ -401,7 +401,7 @@ class _KlinikTerdekatScreenState extends State<KlinikTerdekatScreen> {
                                 fontSize: 11,
                                 color: AppColors.textSecondary)),
                       ))
-                  .toList(),
+                  .toList(), 
             ),
           ],
         ),

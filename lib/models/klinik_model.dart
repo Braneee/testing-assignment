@@ -1,7 +1,7 @@
 // lib/models/klinik_model.dart
 
 class Klinik {
-  final int id;
+  final String id;
   final String nama;
   final String tipe;
   final String kota;
@@ -35,19 +35,19 @@ class Klinik {
 
   factory Klinik.fromJson(Map<String, dynamic> json) {
     return Klinik(
-      id: json['id'],
-      nama: json['nama'],
-      tipe: json['tipe'],
-      kota: json['kota'],
-      provinsi: json['provinsi'],
-      alamat: json['alamat'],
-      telepon: json['telepon'],
+      id: json['id'] as String,
+      nama: json['nama'] as String,
+      tipe: json['tipe'] as String,
+      kota: json['kota'] as String,
+      provinsi: json['provinsi'] as String,
+      alamat: json['alamat'] as String,
+      telepon: json['telepon'] as String,
       lat: (json['lat'] as num).toDouble(),
       lng: (json['lng'] as num).toDouble(),
-      jamBuka: json['jam_buka'],
-      jamTutup: json['jam_tutup'],
-      hariBuka: json['hari_buka'],
-      layanan: List<String>.from(json['layanan']),
+      jamBuka: json['jam_buka'] as String,
+      jamTutup: json['jam_tutup'] as String,
+      hariBuka: json['hari_buka'] as String,
+      layanan: List<String>.from(json['layanan'] ?? []),
     );
   }
 }

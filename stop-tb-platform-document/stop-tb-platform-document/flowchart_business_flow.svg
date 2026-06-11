@@ -1,0 +1,171 @@
+<svg width="800" height="1020" viewBox="0 0 800 1020" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#c31513" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="1020" fill="#fafaf8"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="800" height="52" fill="#c31513"/>
+  <text x="400" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="white">Business Flow — Platform Stop TB Indonesia</text>
+  <text x="400" y="46" text-anchor="middle" font-size="10" fill="rgba(255,255,255,0.75)">Alur sistem dari onboarding kader hingga pelaporan admin</text>
+
+  <!-- ===== FASE 1 ===== -->
+  <rect x="20" y="68" width="760" height="22" rx="4" fill="#c31513"/>
+  <text x="400" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="white">FASE 1 — ONBOARDING KADER</text>
+
+  <!-- Kader daftar -->
+  <rect x="270" y="102" width="260" height="44" rx="8" fill="#fde8e8" stroke="#c31513" stroke-width="1"/>
+  <text x="400" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#7a0d0c">Kader isi form pendaftaran</text>
+  <text x="400" y="136" text-anchor="middle" font-size="10" fill="#a33">Via website (nama, NIK, kontak, domisili)</text>
+
+  <line x1="400" y1="146" x2="400" y2="162" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Admin review -->
+  <rect x="200" y="162" width="400" height="44" rx="8" fill="#fff3cd" stroke="#d4960a" stroke-width="1"/>
+  <text x="400" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5900">Admin review pendaftaran</text>
+  <text x="400" y="196" text-anchor="middle" font-size="10" fill="#996600">Memeriksa data kader yang masuk</text>
+
+  <line x1="400" y1="206" x2="400" y2="222" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Decision approve -->
+  <polygon points="400,222 520,250 400,278 280,250" fill="#f0ecff" stroke="#7f77dd" stroke-width="1"/>
+  <text x="400" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#3c3489">Disetujui?</text>
+
+  <!-- Ditolak -->
+  <line x1="280" y1="250" x2="150" y2="250" stroke="#888" stroke-width="1" marker-end="url(#arr)"/>
+  <rect x="30" y="230" width="120" height="40" rx="8" fill="#f5f5f0" stroke="#bbb" stroke-width="1"/>
+  <text x="90" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#555">Ditolak</text>
+  <text x="90" y="262" text-anchor="middle" font-size="9" fill="#777">Email notifikasi</text>
+  <text x="168" y="244" text-anchor="middle" font-size="9" fill="#888">Tidak</text>
+
+  <!-- Disetujui -->
+  <line x1="400" y1="278" x2="400" y2="294" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="414" y="290" font-size="9" fill="#888">Ya</text>
+
+  <!-- Email notif -->
+  <rect x="570" y="228" width="190" height="44" rx="8" fill="#e8f5fd" stroke="#378add" stroke-width="1"/>
+  <text x="665" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#0c447c">Email notifikasi</text>
+  <text x="665" y="260" text-anchor="middle" font-size="9" fill="#185fa5">Dikirim ke kader (approved)</text>
+  <line x1="520" y1="250" x2="570" y2="250" stroke="#378add" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr-red)"/>
+
+  <!-- Kader aktif -->
+  <rect x="290" y="294" width="220" height="44" rx="8" fill="#fde8e8" stroke="#c31513" stroke-width="1.5"/>
+  <text x="400" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#7a0d0c">Kader aktif &amp; login</text>
+  <text x="400" y="328" text-anchor="middle" font-size="10" fill="#a33">Akses mobile app</text>
+
+  <!-- ===== FASE 2 ===== -->
+  <line x1="400" y1="338" x2="400" y2="356" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <rect x="20" y="356" width="760" height="22" rx="4" fill="#c31513"/>
+  <text x="400" y="371" text-anchor="middle" font-size="11" font-weight="700" fill="white">FASE 2 — PERSIAPAN EVENT SOSIALISASI</text>
+
+  <rect x="230" y="390" width="340" height="44" rx="8" fill="#fde8e8" stroke="#c31513" stroke-width="1"/>
+  <text x="400" y="408" text-anchor="middle" font-size="12" font-weight="700" fill="#7a0d0c">Kader buat proposal event</text>
+  <text x="400" y="424" text-anchor="middle" font-size="10" fill="#a33">Judul, tanggal, lokasi, deskripsi</text>
+
+  <line x1="400" y1="434" x2="400" y2="450" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="210" y="450" width="380" height="44" rx="8" fill="#fff3cd" stroke="#d4960a" stroke-width="1"/>
+  <text x="400" y="468" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5900">Admin review &amp; approve event</text>
+  <text x="400" y="484" text-anchor="middle" font-size="10" fill="#996600">Event disetujui → tampil di website publik</text>
+
+  <!-- ===== FASE 3 ===== -->
+  <line x1="400" y1="494" x2="400" y2="512" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <rect x="20" y="512" width="760" height="22" rx="4" fill="#c31513"/>
+  <text x="400" y="527" text-anchor="middle" font-size="11" font-weight="700" fill="white">FASE 3 — PELAKSANAAN EVENT (LAPANGAN)</text>
+
+  <!-- Fork -->
+  <line x1="400" y1="534" x2="210" y2="534" stroke="#555" stroke-width="1"/>
+  <line x1="400" y1="534" x2="590" y2="534" stroke="#555" stroke-width="1"/>
+  <line x1="210" y1="534" x2="210" y2="550" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="590" y1="534" x2="590" y2="550" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- 3a -->
+  <rect x="50" y="550" width="320" height="44" rx="8" fill="#fde8e8" stroke="#c31513" stroke-width="1"/>
+  <text x="210" y="568" text-anchor="middle" font-size="12" font-weight="700" fill="#7a0d0c">3a — Sosialisasi edukasi TBC</text>
+  <text x="210" y="584" text-anchor="middle" font-size="10" fill="#a33">Tatap muka langsung, kader catat rekap</text>
+
+  <!-- 3b -->
+  <rect x="430" y="550" width="320" height="44" rx="8" fill="#fde8e8" stroke="#c31513" stroke-width="1"/>
+  <text x="590" y="568" text-anchor="middle" font-size="12" font-weight="700" fill="#7a0d0c">3b — Pemeriksaan warga</text>
+  <text x="590" y="584" text-anchor="middle" font-size="10" fill="#a33">Form gejala WHO + faktor risiko, per orang</text>
+
+  <!-- Report A & B -->
+  <line x1="210" y1="594" x2="210" y2="614" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="590" y1="594" x2="590" y2="614" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="50" y="614" width="320" height="40" rx="8" fill="#e9f9f0" stroke="#27b47a" stroke-width="1"/>
+  <text x="210" y="630" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Report A — Rekap Sosialisasi</text>
+  <text x="210" y="646" text-anchor="middle" font-size="10" fill="#0f6e56">Jumlah peserta, catatan, foto</text>
+
+  <rect x="430" y="614" width="320" height="40" rx="8" fill="#e9f9f0" stroke="#27b47a" stroke-width="1"/>
+  <text x="590" y="630" text-anchor="middle" font-size="12" font-weight="700" fill="#085041">Report B — Hasil Pemeriksaan</text>
+  <text x="590" y="646" text-anchor="middle" font-size="10" fill="#0f6e56">Per warga: skor &amp; level risiko TBC</text>
+
+  <!-- ===== FASE 4 ===== -->
+  <line x1="210" y1="654" x2="210" y2="690" stroke="#555" stroke-width="1"/>
+  <line x1="590" y1="654" x2="590" y2="690" stroke="#555" stroke-width="1"/>
+  <line x1="210" y1="690" x2="590" y2="690" stroke="#555" stroke-width="1"/>
+  <line x1="400" y1="690" x2="400" y2="706" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="20" y="706" width="760" height="22" rx="4" fill="#c31513"/>
+  <text x="400" y="721" text-anchor="middle" font-size="11" font-weight="700" fill="white">FASE 4 — TINDAK LANJUT HASIL PEMERIKSAAN</text>
+
+  <!-- 3 cabang level -->
+  <line x1="400" y1="728" x2="140" y2="728" stroke="#555" stroke-width="1"/>
+  <line x1="400" y1="728" x2="660" y2="728" stroke="#555" stroke-width="1"/>
+  <line x1="140" y1="728" x2="140" y2="744" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="400" y1="728" x2="400" y2="744" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="660" y1="728" x2="660" y2="744" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="30" y="744" width="220" height="50" rx="8" fill="#eaf3de" stroke="#639922" stroke-width="1"/>
+  <text x="140" y="762" text-anchor="middle" font-size="11" font-weight="700" fill="#27500a">Risiko Rendah (0–3)</text>
+  <text x="140" y="776" text-anchor="middle" font-size="10" fill="#3b6d11">Edukasi &amp; catat</text>
+  <text x="140" y="789" text-anchor="middle" font-size="9" fill="#3b6d11">Skrining ulang 6 bln</text>
+
+  <rect x="290" y="744" width="220" height="50" rx="8" fill="#faeeda" stroke="#ba7517" stroke-width="1"/>
+  <text x="400" y="762" text-anchor="middle" font-size="11" font-weight="700" fill="#633806">Risiko Sedang (4–7)</text>
+  <text x="400" y="776" text-anchor="middle" font-size="10" fill="#854f0b">Pantau &amp; sarankan</text>
+  <text x="400" y="789" text-anchor="middle" font-size="9" fill="#854f0b">Skrining ulang 1 bln</text>
+
+  <rect x="550" y="744" width="220" height="50" rx="8" fill="#faece7" stroke="#993c1d" stroke-width="1"/>
+  <text x="660" y="762" text-anchor="middle" font-size="11" font-weight="700" fill="#712b13">Risiko Tinggi (≥8)</text>
+  <text x="660" y="776" text-anchor="middle" font-size="10" fill="#993c1d">Arahkan ke klinik</text>
+  <text x="660" y="789" text-anchor="middle" font-size="9" fill="#993c1d">Dari direktori admin</text>
+
+  <!-- ===== FASE 5 ===== -->
+  <line x1="140" y1="794" x2="140" y2="852" stroke="#555" stroke-width="1"/>
+  <line x1="400" y1="794" x2="400" y2="852" stroke="#555" stroke-width="1"/>
+  <line x1="660" y1="794" x2="660" y2="852" stroke="#555" stroke-width="1"/>
+  <line x1="140" y1="852" x2="660" y2="852" stroke="#555" stroke-width="1"/>
+  <line x1="400" y1="852" x2="400" y2="868" stroke="#555" stroke-width="1" marker-end="url(#arr)"/>
+
+  <rect x="20" y="868" width="760" height="22" rx="4" fill="#c31513"/>
+  <text x="400" y="883" text-anchor="middle" font-size="11" font-weight="700" fill="white">FASE 5 — PELAPORAN KE DASHBOARD ADMIN</text>
+
+  <rect x="150" y="902" width="500" height="44" rx="8" fill="#fff3cd" stroke="#d4960a" stroke-width="1"/>
+  <text x="400" y="920" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5900">Admin lihat dashboard &amp; laporan</text>
+  <text x="400" y="936" text-anchor="middle" font-size="10" fill="#996600">Statistik program, filter wilayah/periode, ekspor Excel/PDF</text>
+
+  <!-- Legend -->
+  <rect x="20" y="960" width="760" height="50" rx="6" fill="#f0f0ec" stroke="#ddd" stroke-width="1"/>
+  <text x="40" y="978" font-size="10" font-weight="700" fill="#333">Legenda:</text>
+  <rect x="100" y="968" width="14" height="14" rx="3" fill="#fde8e8" stroke="#c31513" stroke-width="1"/>
+  <text x="120" y="979" font-size="9" fill="#333">Aksi Kader</text>
+  <rect x="200" y="968" width="14" height="14" rx="3" fill="#fff3cd" stroke="#d4960a" stroke-width="1"/>
+  <text x="220" y="979" font-size="9" fill="#333">Aksi Admin</text>
+  <rect x="300" y="968" width="14" height="14" rx="3" fill="#e9f9f0" stroke="#27b47a" stroke-width="1"/>
+  <text x="320" y="979" font-size="9" fill="#333">Output/Report</text>
+  <rect x="400" y="968" width="14" height="14" rx="3" fill="#f0ecff" stroke="#7f77dd" stroke-width="1"/>
+  <text x="420" y="979" font-size="9" fill="#333">Decision Point</text>
+  <rect x="510" y="968" width="14" height="14" rx="3" fill="#e8f5fd" stroke="#378add" stroke-width="1"/>
+  <text x="530" y="979" font-size="9" fill="#333">Notifikasi Email</text>
+
+  <text x="400" y="1000" text-anchor="middle" font-size="9" fill="#aaa">Stop TB Indonesia · Platform Kader · Business Flow Diagram · v1.0</text>
+</svg>

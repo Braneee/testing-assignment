@@ -10,7 +10,7 @@ class DataService {
   // Klinik data (from klinik.json)
   List<Klinik> get klinikList => [
         Klinik(
-          id: 1,
+          id: '1',
           nama: 'Puskesmas Kebayoran Lama',
           tipe: 'Puskesmas',
           kota: 'Jakarta Selatan',
@@ -25,7 +25,7 @@ class DataService {
           layanan: ['Diagnosis TBC', 'Pengobatan OAT'],
         ),
         Klinik(
-          id: 2,
+          id: '2',
           nama: 'RSUD Fatmawati',
           tipe: 'RS Umum',
           kota: 'Jakarta Selatan',
@@ -40,7 +40,7 @@ class DataService {
           layanan: ['Poliklinik TB', 'TCM'],
         ),
         Klinik(
-          id: 3,
+          id: '3',
           nama: 'Klinik JRC–PPTI',
           tipe: 'Klinik',
           kota: 'Jakarta Selatan',
@@ -55,7 +55,7 @@ class DataService {
           layanan: ['Konsultasi TBC', 'TCM'],
         ),
         Klinik(
-          id: 4,
+          id: '4',
           nama: 'Puskesmas Cilandak',
           tipe: 'Puskesmas',
           kota: 'Jakarta Selatan',
@@ -70,7 +70,7 @@ class DataService {
           layanan: ['Diagnosis TBC', 'Pengobatan OAT'],
         ),
         Klinik(
-          id: 5,
+          id: '5',
           nama: 'Puskesmas Mampang Prapatan',
           tipe: 'Puskesmas',
           kota: 'Jakarta Selatan',
@@ -85,7 +85,7 @@ class DataService {
           layanan: ['Diagnosis TBC', 'Pengobatan OAT', 'TCM'],
         ),
         Klinik(
-          id: 6,
+          id: '6',
           nama: 'RSUP Persahabatan',
           tipe: 'RS Umum',
           kota: 'Jakarta Timur',
@@ -100,7 +100,7 @@ class DataService {
           layanan: ['Poliklinik TB', 'TCM', 'Rawat Inap TB'],
         ),
         Klinik(
-          id: 7,
+          id: '7',
           nama: 'Puskesmas Penjaringan',
           tipe: 'Puskesmas',
           kota: 'Jakarta Utara',
@@ -115,7 +115,7 @@ class DataService {
           layanan: ['Diagnosis TBC', 'Pengobatan OAT'],
         ),
         Klinik(
-          id: 8,
+          id: '8',
           nama: 'RS Dharmais',
           tipe: 'RS Umum',
           kota: 'Jakarta Barat',
